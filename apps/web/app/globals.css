@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --bg:#f6f8fc; --panel:#fff; --line:#dfe6f1; --ink:#102246; --muted:#596b86;
+  --brand:#1559dc; --hero:#eaf2ff; --icon:#eef4ff; --good:#087456; --tint:#e3f8ef;
+}
+[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#0b1426; --panel:#121f36; --line:#293b56; --ink:#f0f5ff; --muted:#aebed5;
+  --brand:#87b3ff; --hero:#182e54; --icon:#20385f; --good:#65e6ba; --tint:#123d39;
+}
+body { font-family:"Manrope Variable",sans-serif; margin:0; }
+.shell { color:var(--ink); background:var(--bg); min-height:100svh }
+.wrap { width:min(1060px,91%); margin-inline:auto }
+header { background:var(--panel); border-bottom:1px solid var(--line) }
+.hero { background:var(--hero); position:relative; isolation:isolate; overflow:hidden; border-radius:24px; padding:42px 46px }
+.art { position:absolute; right:2%; width:48%; top:50%; transform:translateY(-50%); z-index:-1 }
+.services { border:1px solid var(--line); border-radius:20px; background:var(--panel) }
+.service + .service { border-top:1px solid var(--line) }
+.badge { color:var(--good); background:var(--tint); font-size:13px; padding:6px 12px; border-radius:30px; font-weight:750 }
+.bad { color:#ad300e; background:#ffede5 }
+.unknown { color:var(--muted); background:var(--bg) }
+@media(max-width:760px) {
+  .hero { padding:26px 23px 10px; }
+  .art { position:static; transform:none; width:90%; max-width:345px; margin:0 auto }
+  .badge { font-size:11px; padding:5px 8px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important }
+}
