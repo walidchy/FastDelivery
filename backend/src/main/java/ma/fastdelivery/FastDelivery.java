@@ -16,7 +16,10 @@ public class FastDelivery {
 
     @Bean
     SecurityFilterChain access(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(auth -> auth
+        // The shop API accepts only explicit session headers. The browser adapter checks origin.
+        return http.csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/store/**"))
+            .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/api/v1/store/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/v1/status", "/actuator/health",
                 "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll()
             .anyRequest().denyAll()).build();

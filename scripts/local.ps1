@@ -99,7 +99,11 @@ if ($Action -eq 'test') {
     Copy-Item -LiteralPath backend/target/fastdelivery-0.1.0.jar -Destination "$run\service.jar" -Force
 }
 if ($Action -ne 'test') {
+    $operator="$run\operator.key"
+    if (!(Test-Path $operator)) { [Guid]::NewGuid().ToString('N') | Set-Content -Encoding ascii $operator }
+    $env:FD_OPERATOR_PASSWORD=Get-Content $operator
     Start-Component api java.exe '-Xmx512m -jar service.jar' $run 'http://127.0.0.1:8080/api/v1/status'
+    Remove-Item Env:FD_OPERATOR_PASSWORD
 }
 if ($Action -eq 'api') { return }
 Remove-Item Env:DB_PASSWORD
