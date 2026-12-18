@@ -84,6 +84,8 @@ $jbr='C:\Program Files\Android\Android Studio\jbr'
 if (!$env:JAVA_HOME -and (Test-Path "$jbr\bin\javac.exe")) { $env:JAVA_HOME=$jbr }
 if ($env:JAVA_HOME) { $env:Path="$env:JAVA_HOME\bin;$env:Path" }
 Get-Command java,javac,node,npm.cmd | Out-Null
+$compiler=javac -version
+if ($compiler -notmatch '^javac (\d+)' -or [int]$Matches[1] -lt 21) { throw 'Set JAVA_HOME to a JDK 21 installation' }
 if ([int](node -p 'parseInt(process.versions.node)') -lt 22) { throw 'Use Node 22 or newer' }
 $env:NEXT_TELEMETRY_DISABLED='1'
 if ($Action -eq 'test') {
@@ -93,9 +95,11 @@ if ($Action -eq 'test') {
 } elseif (!(Get-ManagedProcess api)) {
     & .\backend\mvnw.cmd -f backend/pom.xml package -DskipTests
     Assert-Exit 'API build'
+    # Windows locks a running jar. Keep Maven's target free for verification.
+    Copy-Item -LiteralPath backend/target/fastdelivery-0.1.0.jar -Destination "$run\service.jar" -Force
 }
 if ($Action -ne 'test') {
-    Start-Component api java.exe '-Xmx512m -jar target/fastdelivery-0.1.0.jar' "$root\backend" 'http://127.0.0.1:8080/api/v1/status'
+    Start-Component api java.exe '-Xmx512m -jar service.jar' $run 'http://127.0.0.1:8080/api/v1/status'
 }
 if ($Action -eq 'api') { return }
 Remove-Item Env:DB_PASSWORD
