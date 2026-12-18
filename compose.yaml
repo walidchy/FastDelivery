@@ -18,6 +18,7 @@ services:
       DB_URL: jdbc:postgresql://db:5432/fastdelivery
       DB_PASSWORD: ${DB_PASSWORD}
       BIND_ADDRESS: 0.0.0.0
+      FD_OPERATOR_PASSWORD: ${FD_OPERATOR_PASSWORD:-}
     depends_on:
       db:
         condition: service_healthy
