@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: fastdelivery
+      POSTGRES_DB: fastdelivery
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "fastdelivery"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/fastdelivery
+      DB_PASSWORD: ${DB_PASSWORD}
+      BIND_ADDRESS: 0.0.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+  web:
+    build: ./apps/web
+    environment:
+      API_ORIGIN: http://api:8080
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  data:
