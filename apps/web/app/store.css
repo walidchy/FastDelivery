@@ -1,0 +1,199 @@
+.shop{--blue:#104fe4;--paper:#fff;--soft:#f5f7fb;--text:#101e38;--grey:#58667a;--border:#e1e6ed;background:var(--paper);color:var(--text);min-height:100vh;font-size:14px;font-weight:550}
+.shop[data-theme=dark]{--paper:#101b30;--soft:#192945;--blue:#85baff;--text:#f7faff;--grey:#bdcce1;--border:#314465}
+.shop .frame{width:min(1200px,92%);margin:auto}
+.shop button,.shop .link,.shop .tools,.shop .actions,.shop .top,.shop nav,.shop .finder,.shop .spread,.shop .ribbon span,.shop small,.shop .benefits,.shop .filters,.shop .pills,.shop .toast,.shop .stepper,.shop .kicker{display:flex;align-items:center;gap:9px}
+.shop button{cursor:pointer;font-weight:700;transition:background-color .17s,color .17s,transform .2s}
+.shop button:hover,.shop a:hover,.shop .selected{color:var(--blue)}
+.shop button:disabled{cursor:not-allowed;opacity:.45}
+.shop button:focus-visible,.shop a:focus-visible,.shop input:focus-visible,.shop select:focus-visible{outline:3px solid #f98a2b;outline-offset:2px}
+.shop .spread,.shop .top{justify-content:space-between}
+.shop svg{flex-shrink:0}
+.shop h1,.shop h2,.shop h3,.shop strong{font-weight:800;line-height:1.22;letter-spacing:-.034em}
+.shop h2{font-size:clamp(22px,2vw,28px)}
+.shop h3{font-size:16px;letter-spacing:-.02em}
+.shop small,.shop p{color:var(--grey);line-height:1.6}
+.shop small{font-size:12px}
+.shop strong{font-size:18px}
+.shop .ribbon{background:#0e203f;color:#fff;font-size:12px;letter-spacing:.01em}
+.shop .ribbon .spread{height:36px}
+.shop .tools{gap:22px}
+.shop .tools button:hover{color:#ffb364}
+.shop .mast{border-bottom:1px solid var(--border)}
+.shop .top{height:84px;gap:clamp(20px,4vw,62px)}
+.shop .logo{font-size:25px;font-weight:850;letter-spacing:-1.3px;color:var(--text)}
+.shop em{font-style:normal;color:var(--blue)}
+.shop .actions{gap:25px;white-space:nowrap}
+.shop .actions button{position:relative}
+.shop .actions span{max-width:115px;overflow:hidden;text-overflow:ellipsis}
+.shop .actions svg{width:22px;stroke-width:1.85}
+.shop i{display:grid;place-items:center;font-size:11px;background:#ff791f;color:#16233c;border-radius:20px;min-width:19px;height:19px;font-style:normal}
+.shop .actions button:first-child i{position:absolute;right:-10px;top:-10px}
+.shop .finder{flex:1;background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:5px 5px 5px 15px;color:var(--grey);min-width:180px;gap:12px}
+.shop .finder input{outline:0;width:100%;min-width:0;color:var(--text)}
+.shop .finder:focus-within{border-color:var(--blue)}
+.shop .searchbtn,.shop .primary,.shop .toast{background:#1255e6;color:white;border-radius:9px;font-size:14px;justify-content:center;padding:0 18px;height:46px}
+.shop .searchbtn{height:36px;font-size:13px}
+.shop .searchbtn:hover,.shop .primary:hover{background:#0b40b9;color:white}
+.shop nav{gap:34px;height:48px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.shop nav button{height:100%;font-size:14px}
+.shop nav button:first-child{color:var(--blue);position:relative;padding-right:29px}
+.shop nav button:first-child:after{content:"";position:absolute;right:0;height:19px;border-right:1px solid var(--border)}
+.shop .tracking{margin-left:auto}
+.shop .campaign{position:relative;isolation:isolate;overflow:hidden;background:#0812ab;border-radius:21px;margin-top:24px;color:white;aspect-ratio:3.34;min-height:314px}
+.shop .campaign img{object-fit:cover;object-position:66% 8%;z-index:-1}
+.shop .copy{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;padding:30px 5%;position:absolute;inset:0}
+.shop .kicker{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#f4f7ff}
+.shop .kicker b{height:8px;width:8px;background:#ff922f;border-radius:50%}
+.shop h1{font-size:clamp(38px,4.15vw,56px);letter-spacing:-.044em;line-height:1.09;margin:14px 0}
+.shop .copy p{color:#e7efff;font-size:clamp(13px,1.2vw,16px);margin-bottom:23px;max-width:52%}
+.shop .cta{background:white;color:#0a36ad;height:47px;border-radius:10px;padding:0 20px;gap:19px;font-weight:800}
+.shop .cta:hover{background:#f0f6ff;transform:translateY(-2px)}
+.shop .dots{display:flex;gap:7px;position:absolute;bottom:12px;right:22px}
+.shop .dots button{height:26px}
+.shop .dots button:after{content:"";background:#ffffff8c;width:8px;height:8px;border-radius:10px}
+.shop .dots button[aria-pressed=true]:after{background:white;width:24px}
+.shop .benefits{justify-content:space-around;padding:26px 0;border-bottom:1px solid var(--border);gap:0}
+.shop .benefits button{flex:1;justify-content:center;gap:15px;text-align:left}
+.shop .benefits button+button{border-left:1px solid var(--border)}
+.shop .benefits svg{color:var(--blue)}
+.shop .benefits small{font-weight:500;margin-top:2px}
+.shop .listing{padding-top:30px;min-height:460px;scroll-margin-top:10px}
+.shop .sectiontitle{margin:5px 0 22px}
+.shop .listing>.link{margin-bottom:20px}
+.shop .link{color:var(--blue);font-size:14px;font-weight:750}
+.shop .gridstore{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px}
+.shop article{position:relative;border:1px solid var(--border);border-radius:17px;padding:6px 6px 15px;overflow:hidden}
+.shop .product{display:block;text-align:left;width:100%}
+.shop .photo{aspect-ratio:1;background:white url("/products.png") no-repeat;background-size:400% 400%;width:74%;mix-blend-mode:multiply;transition:transform .28s}
+.shop .stage{position:relative;background:#f6f7f9;display:grid;place-items:center;border-radius:12px;aspect-ratio:1.32;overflow:hidden}
+.shop .stage .photo{width:67%}
+.shop .product:hover .photo{transform:scale(1.045)}
+.shop .heart{position:absolute;right:16px;top:16px;background:white;border:1px solid #e9edf5;border-radius:50%;width:35px;height:35px;justify-content:center;color:#263959;z-index:1}
+.shop .heart[aria-pressed=true],.shop .heart:hover{color:#dc3457}
+.shop article h3,.shop article small,.shop .price{margin:6px 12px 0}
+.shop article small{margin-top:13px;font-weight:550}
+.shop .price{margin-top:14px}
+.shop .price button,.shop .secondary{padding:8px 10px;justify-content:center;color:var(--blue);border-radius:10px;background:var(--icon)}
+.shop .secondary{height:44px;padding:0 18px}
+.shop .price button:hover,.shop .secondary:hover{color:white;background:#134cce}
+.shop .more{margin:30px auto}
+.shop .filters,.shop .pills{flex-wrap:wrap;margin-bottom:22px}
+.shop .filters>*{flex:1;max-width:230px}
+.shop .pills{margin:0}
+.shop .pills button{border-radius:8px;background:var(--soft);padding:8px 12px;font-size:13px}
+.shop .pills .chosen{color:#fff;background:#1552d4}
+.shop .loading{height:300px;background:var(--soft);border-radius:14px}
+.shop footer{padding:28px 0;margin-top:55px;border-top:1px solid var(--border);font-size:13px;color:var(--grey)}
+.shop footer .spread{flex-wrap:wrap}
+.shop dialog{position:fixed;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(490px,100vw);max-width:100vw;background:var(--paper);color:var(--text);border:0;overscroll-behavior:contain}
+.shop dialog::backdrop{background:#06193378;backdrop-filter:blur(3px)}
+.shop .draw{padding:26px 28px 48px;min-height:100%;overflow-wrap:anywhere}
+.shop .drawhead{margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.shop .drawhead button{background:var(--soft);padding:8px;border-radius:50%}
+.shop .stack,.shop .empty,.shop .invoice{display:flex;flex-direction:column;gap:18px}
+.shop .empty{text-align:center;align-items:center;padding:45px 0}
+.shop .stack label{font-size:13px;font-weight:700;display:block;flex:1}
+.shop .stack input,.shop select,.shop textarea,.shop .filters input{width:100%;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--soft);font:inherit}
+.shop label input,.shop label select{margin-top:6px}
+.shop .green{color:var(--good)}
+.shop [role=alert]{background:#fff1e9;color:#9f3714;padding:12px;border-radius:9px}
+.shop .box,.shop .totals{border:1px solid var(--border);padding:15px;border-radius:14px;text-align:left}
+.shop .box p{margin:6px 0}
+.shop .totals{background:var(--soft)}
+.shop .totals>div{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.shop .totals>div:last-of-type{border-top:1px solid var(--border);padding-top:12px}
+.shop .cartline{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--border)}
+.shop .cartline .photo,.shop .mini .photo{width:100%;mix-blend-mode:normal;border-radius:10px}
+.shop .mini .photo{width:52px}
+.shop .mini span,.shop .mini b:first-of-type{flex:1}
+.shop .stepper{width:fit-content;margin-top:8px;border:1px solid var(--border);border-radius:9px}
+.shop .stepper button{padding:9px}
+.shop .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12294a;z-index:5;white-space:nowrap;box-shadow:0 4px 24px #0003}
+.shop .toast button{color:#add2ff}
+@media(max-width:960px){
+ .shop .actions span,.shop .tracking{display:none}
+ .shop .gridstore{grid-template-columns:repeat(3,1fr)}
+ .shop .benefits button{gap:8px;font-size:12px}
+ .shop nav{gap:22px}
+ .shop .copy p{max-width:45%}
+}
+@media(max-width:720px){
+ .shop .ribbon,.shop .tools{font-size:10px}
+ .shop .tools button:nth-child(-n+2){display:none}
+ .shop .tools,.shop .ribbon span{gap:6px}
+ .shop .tools button{padding:4px}
+ .shop .top{height:auto;flex-wrap:wrap;padding:15px 0 6px;gap:13px}
+ .shop .finder{order:3;flex-basis:100%;height:42px}
+ .shop .searchbtn{height:32px;padding:0 12px;font-size:12px}
+ .shop .logo{font-size:21px;gap:6px}
+ .shop .logo img{width:32px}
+ .shop .actions{gap:15px}
+ .shop .actions button:last-child{gap:4px}
+ .shop nav button{font-size:12px}
+ .shop nav button:first-child{padding-right:15px}
+ .shop nav{gap:15px;height:42px}
+ .shop .campaign{margin-top:16px;min-height:0;aspect-ratio:auto;height:280px;border-radius:15px}
+ .shop .campaign img{object-position:62% center}
+ .shop .campaign:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0813abf5,#0813abbb 42%,transparent 72%)}
+ .shop .copy{padding:20px}
+ .shop h1{font-size:clamp(24px,5.7vw,34px);margin:13px 0}
+ .shop .kicker{font-size:9px;letter-spacing:.75px}
+ .shop .copy p{font-size:12px;max-width:53%;margin-bottom:16px}
+ .shop .cta{padding:0 12px;height:38px;font-size:12px;gap:6px}
+ .shop .benefits{display:grid;grid-template-columns:1fr 1fr;gap:18px 8px;padding:20px 0}
+ .shop .benefits button{justify-content:flex-start;border:0!important}
+ .shop .benefits svg{width:21px}
+ .shop .benefits small{font-size:11px;margin:0}
+ .shop .listing{padding-top:18px}
+ .shop .gridstore{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .shop .sectiontitle{margin-bottom:15px}
+ .shop .sectiontitle h2{font-size:19px}
+ .shop .sectiontitle button{font-size:12px;gap:4px;white-space:nowrap}
+ .shop .stage{aspect-ratio:1}
+ .shop .stage .photo{width:82%}
+ .shop .heart{right:9px;top:9px;width:30px;height:30px}
+ .shop article h3,.shop article small,.shop .price{margin-left:5px;margin-right:5px}
+ .shop article h3{font-size:14px;min-height:35px}
+ .shop article strong{font-size:14px}
+ .shop .price{margin-top:6px;gap:3px}
+ .shop .price button{padding:5px}
+ .shop .draw{padding:18px}
+ .shop .filters>*{flex:1 1 130px;font-size:13px}
+ .shop .toast{font-size:12px}
+}
+@media(max-width:480px){
+ .shop .campaign img{object-position:60% center}
+ .shop .copy{padding:14px}
+ .shop .campaign{height:248px}
+ .shop h1{font-size:clamp(21px,5.6vw,27px)}
+ .shop .copy p{max-width:51%}
+ .shop .kicker{font-size:8px}
+}
+.shop dialog:has(.operator){width:min(970px,100vw)}
+.shop .operator>.box:first-of-type{background:var(--soft)}
+.shop .stockgrid,.shop .opsfilters,.shop .kpis,.shop .opstable button,.shop .bar{display:grid;gap:14px;align-items:center}
+.shop .stockgrid{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+.shop .opsfilters,.shop .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shop .kpis>div{background:var(--soft);border-radius:13px;padding:18px}
+.shop .kpis strong{display:block;margin-top:6px;font-size:21px}
+.shop .opstable button{width:100%;text-align:left;grid-template-columns:1fr 1fr 1fr 1fr 22px;padding:14px 8px;border-bottom:1px solid var(--border)}
+.shop .opstable button:hover{background:var(--soft)}
+.shop .rowbuttons{display:flex;gap:20px}
+.shop .bar{grid-template-columns:110px 1fr 38px}
+.shop progress{width:100%;accent-color:#1352ea}
+.shop .tag{justify-self:start;background:var(--icon);color:var(--blue);padding:5px 10px;border-radius:20px;font-size:12px}
+.shop .tag[data-step=LIVREE]{background:var(--tint);color:var(--good)}
+.shop .tag:is([data-step=ANNULEE],[data-step=RETOURNEE]){color:var(--grey);background:var(--soft)}
+@media(max-width:750px){
+ .shop .opsfilters,.shop .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shop .opstable button{grid-template-columns:1fr 1fr}
+ .shop .opstable svg{display:none}
+ .shop .opsfilters label{min-width:0}
+ .shop .kpis>div{padding:12px}
+ .shop .kpis strong{font-size:16px}
+}
+@media print{
+ .shop> :not(dialog),.shop .drawhead,.shop .noprint{display:none!important}
+ .shop dialog,.shop .draw{position:static;width:100%;height:auto;max-height:none;min-height:0;overflow:visible;background:white;color:black}
+ .shop dialog::backdrop{background:transparent}
+}
