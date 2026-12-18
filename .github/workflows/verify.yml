@@ -1,0 +1,47 @@
+name: Verify FastDelivery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Start isolated PostgreSQL
+        run: |
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          echo "DB_PASSWORD=$POSTGRES_PASSWORD" >> "$GITHUB_ENV"
+          docker run -d --name fdpg -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD -e POSTGRES_USER=fastdelivery postgres:18
+          timeout 60 bash -c 'until docker exec fdpg pg_isready -h 127.0.0.1 -U fastdelivery; do sleep 2; done'
+      - name: Verify migrations, tests and packaging
+        working-directory: backend
+        run: |
+          ./mvnw -B -ntp verify
+          java -jar target/fastdelivery-0.1.0.jar > "$RUNNER_TEMP/api.log" 2>&1 &
+          curl --retry 30 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8080/api/v1/status
+      - name: Build and exercise production web app
+        working-directory: apps/web
+        run: |
+          unset DB_PASSWORD
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run build
+          npx playwright install --with-deps chromium
+          npm start -- -H 127.0.0.1 > "$RUNNER_TEMP/web.log" 2>&1 &
+          curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:3000/api/status
+          npm test
