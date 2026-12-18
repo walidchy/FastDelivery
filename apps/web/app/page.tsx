@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { motion, MotionConfig } from "motion/react";
 import { Activity, CircleCheck, CircleAlert, Clock3, Database, Globe2, Monitor, Moon, RefreshCw, Server, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { messages } from "@/lib/messages";
 import { useStatus } from "@/lib/use-status";
 
@@ -76,7 +77,7 @@ function Dashboard() {
             <div><h3 className="font-bold text-sm sm:text-base">{t.labels[i]}</h3>
               <p className="text-[13px] text-[var(--muted)] mt-1 hidden sm:block">{t.descriptions[i]}</p>
             </div>
-            <span className={"badge flex items-center gap-1.5 ml-auto shrink-0 " + result}><Indicator size={15}/>{t[result]}</span>
+            <Badge variant={result} className="ml-auto"><Indicator size={15}/>{t[result]}</Badge>
           </li>;
         })}
       </motion.ul>
