@@ -1,6 +1,6 @@
 # FastDelivery • ENSIAS
 
-The system supports a Moroccan retailer from discovery to after-sales support. MAD is the accounting currency. Academic demonstrations use fictional records, simulated routes and sandbox payments only. The complete supplied baseline is in [the case file](case.md). M1 proves deployment and connectivity. No customer or commercial operation is available yet.
+The system supports a Moroccan retailer from discovery to after-sales support. MAD is the accounting currency. Academic demonstrations use fictional records, simulated routes and sandbox payments only. The complete supplied baseline is in [the case file](case.md). M1 proves deployment and connectivity. The [local shop demo](../decisions/003-store-demo.md) adds a working subset of the customer and operator workflows.
 
 ## Stakeholders and use cases
 
